@@ -109,12 +109,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-surface-card border-b border-outline">
+<style>
+[data-app-view][hidden]{display:none!important}
+html{scroll-behavior:smooth}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#app-notice{position:fixed;right:1rem;bottom:1rem;z-index:100;max-width:min(92vw,420px);padding:1rem 1.25rem;background:#172554;color:white;border-radius:12px;box-shadow:0 12px 35px #0f172a30}
+</style></head><body class="bg-surface text-on-surface font-body antialiased"><div class="min-h-screen flex flex-col"><header class="sticky top-0 z-50 bg-surface-card border-b border-outline">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
         <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
           <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
@@ -130,6 +131,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#housing" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Housing</a>
           <a href="#services" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Services</a>
           <a href="#community" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Community</a>
+        <a href="#electronics-view" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5">Electronics</a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
@@ -139,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#sign-in" class="hidden sm:inline-flex items-center px-gutter-md py-2 rounded font-label text-label-lg text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">
             Sign In
           </a>
-          <a href="#post-ad" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 sm:py-2.5 rounded bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <a href="#post-ad-view" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 sm:py-2.5 rounded bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             <span class="hidden sm:inline-block material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
             <span data-design-text-token="label-lg">Post an Ad</span>
           </a>
@@ -161,9 +163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#sign-in" class="px-gutter-md py-2.5 rounded text-secondary font-label text-label-lg border-t border-outline mt-gutter-xs pt-gutter-sm" data-design-text-token="label-lg">Sign In</a>
         </nav>
       </div>
-    </header>
-
-    <main id="top" class="flex-1">
+    </header><div id="home-view" data-app-view><main id="top" class="flex-1">
 
       <!-- Hero Section -->
       <section class="relative bg-primary overflow-hidden">
@@ -179,7 +179,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Central Search Bar -->
-          <form onsubmit="event.preventDefault()" class="w-full max-w-4xl bg-surface-card rounded-lg p-gutter-sm shadow-lg border border-outline grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center">
+          <form onsubmit="searchListings(event)" class="w-full max-w-4xl bg-surface-card rounded-lg p-gutter-sm shadow-lg border border-outline grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center">
             <div class="md:col-span-5 relative flex items-center">
               <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
               <label for="hero-search-input" class="sr-only">Search listings</label>
@@ -220,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <div class="flex flex-wrap items-center justify-center gap-gutter-md">
-            <a href="#post-ad" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-design-text-token="label-lg">
+            <a href="#post-ad-view" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-design-text-token="label-lg">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
               <span>Post a Free Ad</span>
             </a>
@@ -299,7 +299,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">1,120 listings</span>
           </a>
 
-          <a href="#cat-electronics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-all duration-state-change hover:border-secondary hover:shadow-md h-full">
+          <a href="#electronics-view" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-all duration-state-change hover:border-secondary hover:shadow-md h-full">
             <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center transition-colors group-hover:bg-secondary group-hover:text-on-secondary">
               <span class="material-symbols-outlined text-[22px]" aria-hidden="true">laptop_mac</span>
             </span>
@@ -345,7 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface" data-design-text-token="headline-md">Featured Listings</h2>
               <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Hand-picked quality items and rentals from verified local sellers.</p>
             </div>
-            <a href="#category-page" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors" data-design-text-token="label-lg">
+            <a href="#electronics-view" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors" data-design-text-token="label-lg">
               <span>Explore featured</span>
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
             </a>
@@ -661,7 +661,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-primary" data-design-text-token="headline-md">Have Something to Sell?</h2>
             <p class="font-body text-body-lg text-primary-container" data-design-text-token="body-lg">Reach people looking for exactly what you have.</p>
           </div>
-          <a href="#post-ad" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-container transition-colors shrink-0" data-design-text-token="label-lg">
+          <a href="#post-ad-view" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-container transition-colors shrink-0" data-design-text-token="label-lg">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
             <span>Post Your First Ad</span>
           </a>
@@ -731,10 +731,555 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-    </main>
+    </main></div><div id="electronics-view" data-app-view hidden><main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
 
-    <!-- Footer -->
-    <footer class="bg-primary text-on-primary">
+      <!-- Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-body-md text-on-surface-muted mb-gutter-md">
+        <a href="#top" class="hover:text-secondary transition-colors" data-design-text-token="body-md">Home</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <a href="#categories" class="hover:text-secondary transition-colors" data-design-text-token="body-md">Browse Categories</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Electronics</span>
+      </nav>
+
+      <!-- Category Header & Search Within Category -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Electronics</h1>
+            <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">(2,450 listings)</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Laptops, cameras, audio equipment, and verified local tech in Austin, TX.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <label for="cat-search" class="sr-only">Search within Electronics</label>
+            <input id="cat-search" type="search" placeholder="Search within Electronics..." class="w-full pl-9 pr-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <label for="sort-select" class="font-label text-label-md text-on-surface-muted shrink-0" data-design-text-token="label-md">Sort by:</label>
+            <select id="sort-select" class="px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+              <option>Newest First</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Nearest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Filter Toggle -->
+      <div class="lg:hidden mb-gutter-md">
+        <button type="button" onclick="toggleFilters()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Filters</span>
+        </button>
+      </div>
+
+      <!-- Sidebar + 4-Column Responsive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Filter Sidebar -->
+        <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 bg-surface-card border border-outline rounded-md p-gutter-lg flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-outline mb-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Filters</h2>
+            <button type="button" class="font-label text-label-md text-secondary hover:text-primary" data-design-text-token="label-md">Reset all</button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Price Range -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Price Range</h3>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1">
+                  <span class="sr-only">Minimum price</span>
+                  <input type="number" placeholder="Min $" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="sr-only">Maximum price</span>
+                  <input type="number" placeholder="Max $" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="filter-location" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Location</label>
+              <select id="filter-location" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                <option>Austin, TX (Within 25 mi)</option>
+                <option>Downtown Austin</option>
+                <option>North Loop</option>
+                <option>South Congress</option>
+              </select>
+            </div>
+
+            <!-- Condition -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Condition</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Brand New</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Like New</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Good</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fair</span>
+              </label>
+            </div>
+
+            <!-- Date Posted -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Date Posted</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="date-posted" checked class="border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Any time</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="date-posted" class="border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Last 24 hours</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="date-posted" class="border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Last 7 days</span>
+              </label>
+            </div>
+
+            <!-- Seller Type -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Seller Type</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Verified Sellers Only</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Individual Owner</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-strong text-secondary focus:ring-secondary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Local Business</span>
+              </label>
+            </div>
+
+            <button type="button" class="w-full py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors" data-design-text-token="label-lg">
+              Apply Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Listings Grid (4 col desktop, 2 col tablet, 1 col mobile) -->
+        <section aria-label="Electronics listings" class="lg:col-span-9">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="MacBook Pro 14 M3" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Featured</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,350</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">MacBook Pro 14&#34; M3 512GB Space Silver</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Downtown · 1 hr ago</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Fujifilm X-T5 Camera" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,480</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">Fujifilm X-T5 + 35mm f/1.4 Prime Lens</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Hyde Park · 3 hrs ago</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="MacBook Air M2" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$890</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">MacBook Air 13&#34; M2 16GB RAM</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Mueller · 5 hrs ago</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Sony A7 IV Camera" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,850</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">Sony A7 IV Full-Frame Body Only</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">South Congress · Yesterday</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="Dell XPS 15 Laptop" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,050</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">Dell XPS 15 OLED 32GB 1TB SSD</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">North Loop · Yesterday</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Leica Q2 Compact Camera" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$3,400</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">Leica Q2 Weather-Sealed 28mm</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Zilker · 2 days ago</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="iPad Pro 12.9 M2" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$780</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">iPad Pro 12.9&#34; M2 + Apple Pencil</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Barton Hills · 2 days ago</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Canon EOS R6 Mark II" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,920</span>
+                <h3 class="font-title text-title-md text-on-surface line-clamp-2" data-design-text-token="title-md">Canon EOS R6 Mark II + 50mm</h3>
+                <p class="font-body text-body-md text-on-surface-muted mt-auto pt-gutter-xs" data-design-text-token="body-md">Round Rock · 3 days ago</p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Pagination -->
+          <div class="mt-gutter-xl flex items-center justify-center gap-gutter-sm">
+            <button type="button" class="px-3 py-2 rounded border border-outline bg-surface-card text-on-surface-muted font-label text-label-md" disabled>Previous</button>
+            <button type="button" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:border-secondary font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:border-secondary font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="px-3 py-2 rounded border border-outline bg-surface-card text-on-surface hover:border-secondary font-label text-label-md">Next</button>
+          </div>
+        </section>
+      </div>
+    </main></div><div id="listing-view" data-app-view hidden><main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-body-md text-on-surface-muted mb-gutter-lg">
+        <a href="#top" class="hover:text-secondary transition-colors" data-design-text-token="body-md">Home</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <a href="#electronics-view" class="hover:text-secondary transition-colors" data-design-text-token="body-md">Electronics</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">MacBook Pro 14&#34; M3</span>
+      </nav>
+
+      <!-- Main Detail Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Image Gallery + Description -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <!-- Large Image Gallery -->
+          <div class="bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="relative aspect-[16/10] bg-surface rounded overflow-hidden">
+              <img id="main-gallery-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="MacBook Pro 14-inch M3 front view" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-md" data-design-text-token="label-md">Featured Listing</span>
+            </div>
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <button type="button" onclick="swapPhoto(&#39;../../images/listing_macbook.jpg&#39;, this)" class="thumb-btn aspect-[4/3] rounded overflow-hidden border-2 border-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="Laptop angle 1" class="w-full h-full object-cover">
+              </button>
+              <button type="button" onclick="swapPhoto(&#39;../../images/listing_camera.jpg&#39;, this)" class="thumb-btn aspect-[4/3] rounded overflow-hidden border border-outline hover:border-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Desk setup detail" class="w-full h-full object-cover">
+              </button>
+              <button type="button" onclick="swapPhoto(&#39;../../images/listing_chair.jpg&#39;, this)" class="thumb-btn aspect-[4/3] rounded overflow-hidden border border-outline hover:border-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkUiaA_KFZDEMOsp41VEbyIWdTxYOAQUFe9kAJ42vIfMTHyypbrtGfDd4Y6R_CuGTUWboYcgSJwnvo9SMxrTDll6733VKOQQkp0TvmvmW136xYmyzdL-qAI-U-UyHw-7soPV15YZKL935NsiZPVy786kJAzhPyGQwTkJAAgpwH2rwbEOFFxtn5g8yqcDbOGi2LXCS0n2EOjQ6VzD5wtVl3VqSXn5CgX1Sm8aKvzsmhODzWknxTdg" alt="Studio environment" class="w-full h-full object-cover">
+              </button>
+              <button type="button" onclick="swapPhoto(&#39;../../images/listing_macbook.jpg&#39;, this)" class="thumb-btn aspect-[4/3] rounded overflow-hidden border border-outline hover:border-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="Charger and box" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Title, Price & Attributes -->
+          <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline">
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface" data-design-text-token="headline-md">MacBook Pro 14&#34; M3 (512GB SSD, 16GB RAM)</h1>
+                <div class="flex flex-wrap items-center gap-gutter-md text-body-md text-on-surface-muted">
+                  <span class="inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md">Downtown Austin, TX</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-md">Posted 1 hour ago</span>
+                  </span>
+                </div>
+              </div>
+              <span class="font-headline text-headline-lg text-primary tabular-nums shrink-0" data-design-text-token="headline-lg">$1,350</span>
+            </div>
+
+            <!-- Key Details Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md py-gutter-sm">
+              <div class="bg-surface rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Condition</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Like New</span>
+              </div>
+              <div class="bg-surface rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Category</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Electronics</span>
+              </div>
+              <div class="bg-surface rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Battery Cycle</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">18 cycles</span>
+              </div>
+              <div class="bg-surface rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Includes</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Box &amp; MagSafe</span>
+              </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Description</h2>
+              <p class="font-body text-body-lg text-on-surface max-w-prose" data-design-text-token="body-lg">
+                Selling my 14-inch MacBook Pro with the Apple M3 chip, 16GB unified memory, and 512GB SSD in Space Silver. Purchased 5 months ago for a design contract and barely used — only 18 battery cycles and 100% battery health.
+              </p>
+              <p class="font-body text-body-lg text-on-surface max-w-prose" data-design-text-token="body-lg">
+                Screen, keyboard, and aluminum chassis are completely free of scratches or dents. Comes with the original box, 70W USB-C power adapter, and braided MagSafe 3 cable. Happy to meet at a public coffee shop or police safe-exchange zone in Downtown Austin so you can test it thoroughly.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Clearly Visible Seller Contact Panel -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+          <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8rfEwkGonmSy8K0VVyjMLVL1i9EGm9FnYnWKthDm0v8D-f4K2BuKKGMAcM7I0Tj6xLD88yr5KStd1wBrTJYR6ZBqP0-heboherUYA931GrSJxY1GR_4bo4-lRpfoklP-DYsHpR3VbAZ_b18VT7TGJqDRmy5rsZYS2gFk617TA7jaQdNpDLJc30MF4SMkkIxvLE2UmDDIGmvEFRVJAOz4PVdn7ZZe6-qeKUA6kw5DaovA" alt="Elena Rostova" class="w-14 h-14 rounded-full object-cover border border-outline">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Elena Rostova</h2>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span>Verified Seller</span>
+                </span>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Member since 2021 · 14 items sold</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Contact Seller</span>
+              </button>
+
+              <button type="button" onclick="toggleSave(this)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-card border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                <span class="save-label" data-design-text-token="label-lg">Save Listing</span>
+              </button>
+            </div>
+
+            <div class="bg-surface rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Meet in a well-lit public place and inspect the item before paying. Never wire money in advance.
+              </p>
+            </div>
+
+            <div class="pt-gutter-xs border-t border-outline flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">Listing ID: #MH-89412</span>
+              <a href="#report" class="inline-flex items-center gap-1 font-label text-label-md text-error hover:underline" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                <span>Report listing</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Similar Listings -->
+      <section class="mt-section pt-section border-t border-outline">
+        <div class="flex items-center justify-between mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Similar Listings</h2>
+          <a href="#electronics-view" class="font-label text-label-lg text-secondary hover:text-primary" data-design-text-token="label-lg">View all Electronics</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR2WbiP6kMGJu0y8cWW4-4MrnGCH6GkK326IWpBfujn50ighSJW91bUlwQGLlz5zOCmSX9BdO6uyYG0NPx4OZcFme9Nwl99-q7VfEQkyAYt3PJ-l-X6Id5GFgYcqqbtwuMb1qLQZ86r7rXo3ZRycrU7o7K5zNagFqoE1UWOtIFSbjH0zmGL7pgdLh-ie_yY-C6TTHgrKKU1W9VGL9pfwbTiStZYNsz-e3XKfIdBVpIqY41Ikg3_FQ-" alt="Fujifilm X-T5" class="aspect-[4/3] w-full object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$1,480</span>
+              <h3 class="font-title text-title-md text-on-surface line-clamp-1" data-design-text-token="title-md">Fujifilm X-T5 + 35mm Lens</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Hyde Park · Yesterday</p>
+            </div>
+          </article>
+          <article class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="MacBook Air M2" class="aspect-[4/3] w-full object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$890</span>
+              <h3 class="font-title text-title-md text-on-surface line-clamp-1" data-design-text-token="title-md">MacBook Air 13&#34; M2 16GB</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Mueller · 5 hrs ago</p>
+            </div>
+          </article>
+          <article class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkUiaA_KFZDEMOsp41VEbyIWdTxYOAQUFe9kAJ42vIfMTHyypbrtGfDd4Y6R_CuGTUWboYcgSJwnvo9SMxrTDll6733VKOQQkp0TvmvmW136xYmyzdL-qAI-U-UyHw-7soPV15YZKL935NsiZPVy786kJAzhPyGQwTkJAAgpwH2rwbEOFFxtn5g8yqcDbOGi2LXCS0n2EOjQ6VzD5wtVl3VqSXn5CgX1Sm8aKvzsmhODzWknxTdg" alt="Ergonomic Task Chair" class="aspect-[4/3] w-full object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$425</span>
+              <h3 class="font-title text-title-md text-on-surface line-clamp-1" data-design-text-token="title-md">Ergonomic Mesh Task Chair</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Round Rock · Yesterday</p>
+            </div>
+          </article>
+          <article class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-JpU3iLbmfavMJQ9vkh8zRBNu3mI0eCRgrr4U41Z7cR2ZpUDRLxw5SBFIHSi5NVroEl1GXY8ypkkyZWiA-86z5Mf4kY5DhHTGfqHUb5aZxCYK4fRNyNtd3cMKShAxOyc50bF6SqbcTepBWjhhjwWMPZd_1e62sHMHQdSiT4Oo0YVW8eieeYg5Xz7VEpHoo5863bqCmfcBj-qdaJl-i8Be5Urxa1eS-m1mXCjyuHz3ZRFw3uymlnRIaw" alt="iPad Pro M2" class="aspect-[4/3] w-full object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$780</span>
+              <h3 class="font-title text-title-md text-on-surface line-clamp-1" data-design-text-token="title-md">iPad Pro 12.9&#34; M2 + Pencil</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Barton Hills · 2 days ago</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main></div><div id="post-ad-view" data-app-view hidden><main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+
+      <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Post an Advertisement</h1>
+        <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+          Complete the sections below to reach verified local buyers in your community.
+        </p>
+      </div>
+
+      <form id="ad-form" onsubmit="handlePublish(event)" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- Section 1: Basic Information -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1. Listing Details</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Write a clear title and choose the right category so buyers find your ad.</p>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Listing Title <span class="text-error">*</span></span>
+            <input id="ad-title" name="title" type="text" required maxlength="80" value="Mid-Century Solid Oak Coffee Table" placeholder="e.g., 2021 MacBook Pro 14-inch M1" aria-describedby="title-hint" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+            <span id="title-hint" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Include brand, model, or key dimensions (max 80 characters).</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Category <span class="text-error">*</span></span>
+              <select id="ad-category" name="category" required class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+                <option>Furniture</option>
+                <option>For Sale</option>
+                <option>Electronics</option>
+                <option>Housing &amp; Rentals</option>
+                <option>Vehicles</option>
+                <option>Jobs</option>
+                <option>Services</option>
+                <option>Community</option>
+                <option>Fashion</option>
+                <option>Pets</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Price ($) <span class="text-error">*</span></span>
+              <input id="ad-price" name="price" type="number" min="0" step="0.01" required placeholder="e.g., 240" aria-invalid="true" aria-describedby="price-error" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border-2 border-error text-on-surface font-body text-body-md focus:border-error focus:ring-2 focus:ring-error/20 focus:outline-none">
+              <span id="price-error" role="alert" class="inline-flex items-center gap-1 font-body text-body-md text-error" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                <span>Please enter a valid price or 0 for free items.</span>
+              </span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Location <span class="text-error">*</span></span>
+            <input id="ad-location" name="location" type="text" required value="South Congress, Austin, TX" placeholder="Neighborhood, City, State" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+          </label>
+        </section>
+
+        <!-- Section 2: Description & Photos -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Description &amp; Photos</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Listings with clear photos sell up to 3x faster.</p>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Description <span class="text-error">*</span></span>
+            <textarea id="ad-description" name="description" rows="4" required minlength="20" placeholder="Describe the item&#39;s condition, age, dimensions, and pickup details..." class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">Solid oak mid-century coffee table in excellent condition. Minor natural grain variations, no deep scratches. Smoke-free home. Pickup near South Congress.</textarea>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Upload Photos (Up to 8)</span>
+            <label for="ad-photos" class="border-2 border-dashed border-outline-strong rounded-md bg-surface p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm hover:border-secondary transition-colors cursor-pointer">
+              <span class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+              </span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Drag and drop photos here, or click to browse</p>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">JPG or PNG up to 10MB each. First photo will be your cover image.</p>
+            </div>
+          <input id="ad-photos" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr-only"><span id="photo-count" class="font-body text-body-md text-secondary">No photos selected</span></label>
+        </section>
+
+        <!-- Section 3: Seller Contact Information -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3. Seller Contact Information</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Choose how interested buyers can reach you.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contact Name</span>
+              <input id="ad-contact" name="contact" type="text" required value="Maya Lin" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+              <input id="ad-email" name="email" type="email" required value="maya.lin@example.com" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded border-outline-strong text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Keep my email private and relay messages through MarketHub</span>
+          </label>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-md pt-gutter-sm">
+          <button type="button" onclick="previewListing()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-surface-card border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-lg">Preview Listing</span>
+          </button>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">Publish Listing</span>
+          </button>
+        </div>
+      </form>
+    </main></div><footer class="bg-primary text-on-primary">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15">
           <div class="flex flex-col gap-gutter-sm">
@@ -780,56 +1325,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">University UI/UX Design Assignment</p>
         </div>
       </div>
-    </footer>
-  </div>
-
-  <script>
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-menu-btn');
-      const isHidden = menu.hasAttribute('hidden');
-      if (isHidden) {
-        menu.removeAttribute('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        menu.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    function toggleWishlist(btn) {
-      const icon = btn.querySelector('.material-symbols-outlined');
-      const isSaved = btn.getAttribute('data-saved') === 'true';
-      if (isSaved) {
-        btn.setAttribute('data-saved', 'false');
-        btn.classList.remove('text-error');
-        btn.classList.add('text-on-surface');
-        icon.style.fontVariationSettings = "'FILL' 0";
-      } else {
-        btn.setAttribute('data-saved', 'true');
-        btn.classList.remove('text-on-surface');
-        btn.classList.add('text-error');
-        icon.style.fontVariationSettings = "'FILL' 1";
-      }
-    }
-
-    function filterRecent(cat, btn) {
-      document.querySelectorAll('.recent-tab').forEach(tab => {
-        tab.classList.remove('bg-primary', 'text-on-primary');
-        tab.classList.add('bg-surface-card', 'border', 'border-outline', 'text-on-surface');
-      });
-      btn.classList.add('bg-primary', 'text-on-primary');
-      btn.classList.remove('bg-surface-card', 'border', 'border-outline', 'text-on-surface');
-
-      document.querySelectorAll('.recent-card').forEach(card => {
-        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-          card.removeAttribute('hidden');
-        } else {
-          card.setAttribute('hidden', '');
-        }
-      });
-    }
-  </script>
-
-
-</body></html>
+    </footer><div id="app-notice" role="status" hidden></div><script>
+(function(){
+ const views={home:'home-view',electronics:'electronics-view',listing:'listing-view',post:'post-ad-view'};
+ function currentView(){const hash=location.hash.replace('#','');return Object.values(views).includes(hash)?hash:views.home}
+ function renderView(){const active=currentView();document.querySelectorAll('[data-app-view]').forEach(el=>{el.hidden=el.id!==active});window.scrollTo({top:0,behavior:'instant'});const menu=document.getElementById('mobile-menu');if(menu)menu.hidden=true;const btn=document.getElementById('mobile-menu-btn');if(btn)btn.setAttribute('aria-expanded','false')}
+ window.addEventListener('hashchange',renderView);
+ window.addEventListener('DOMContentLoaded',renderView);
+ window.toggleMobileMenu=function(){const menu=document.getElementById('mobile-menu'),btn=document.getElementById('mobile-menu-btn');if(!menu||!btn)return;menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden))};
+ window.toggleWishlist=function(btn){const saved=btn.getAttribute('data-saved')==='true',icon=btn.querySelector('.material-symbols-outlined');btn.setAttribute('data-saved',String(!saved));btn.classList.toggle('text-error',!saved);btn.classList.toggle('text-on-surface',saved);if(icon)icon.style.fontVariationSettings=saved?"'FILL' 0":"'FILL' 1"};
+ window.filterRecent=function(cat,btn){document.querySelectorAll('.recent-tab').forEach(tab=>{tab.classList.remove('bg-primary','text-on-primary');tab.classList.add('bg-surface-card','border','border-outline','text-on-surface')});if(btn){btn.classList.add('bg-primary','text-on-primary');btn.classList.remove('bg-surface-card','border','border-outline','text-on-surface')}document.querySelectorAll('.recent-card').forEach(card=>{card.hidden=!(cat==='all'||card.getAttribute('data-cat')===cat)})};
+ window.toggleFilters=function(){const side=document.getElementById('filter-sidebar');if(side)side.classList.toggle('hidden')};
+ window.swapPhoto=function(src,btn){const img=document.getElementById('main-gallery-img');if(img)img.src=src;document.querySelectorAll('.thumb-btn').forEach(b=>{b.classList.remove('border-2','border-secondary');b.classList.add('border','border-outline')});if(btn){btn.classList.remove('border','border-outline');btn.classList.add('border-2','border-secondary')}};
+ window.toggleSave=function(btn){const label=btn.querySelector('.save-label');if(!label)return;const saved=label.textContent.trim()==='Saved to Wishlist';label.textContent=saved?'Save Listing':'Saved to Wishlist';btn.classList.toggle('bg-primary-container',!saved);btn.classList.toggle('text-primary',!saved)};
+ window.searchListings=function(e){e.preventDefault();const q=(document.getElementById('hero-search-input')?.value||'').trim().toLowerCase();const cat=(document.getElementById('hero-category-select')?.value||'All Categories');const cards=[...document.querySelectorAll('.recent-card, .electronics-card, [data-searchable-listing]')];let shown=0;cards.forEach(card=>{const matchText=!q||card.innerText.toLowerCase().includes(q);const matchCat=cat==='All Categories'||card.innerText.toLowerCase().includes(cat.toLowerCase().split(' ')[0]);card.hidden=!(matchText&&matchCat);if(!card.hidden)shown++});if(location.hash!=='#home-view')location.hash='#home-view';showNotice(shown?shown+' matching listing(s) shown.':'No matching listings found. Try another search.')};
+ function showNotice(msg){let n=document.getElementById('app-notice');if(!n){n=document.createElement('div');n.id='app-notice';n.setAttribute('role','status');document.body.appendChild(n)}n.textContent=msg;n.hidden=false;clearTimeout(window.__noticeTimer);window.__noticeTimer=setTimeout(()=>n.hidden=true,4500)}
+ window.previewListing=function(){const title=document.getElementById('ad-title')?.value||'Untitled listing';showNotice('Preview: '+title+' — complete the form and publish to save a local draft listing.')};
+ window.handlePublish=function(e){e.preventDefault();const form=document.getElementById('ad-form');if(!form)return;const title=document.getElementById('ad-title'),price=document.getElementById('ad-price'),desc=document.getElementById('ad-description'),loc=document.getElementById('ad-location'),email=document.getElementById('ad-email');if(!form.reportValidity())return;if(!Number.isFinite(Number(price.value))||Number(price.value)<0){price.focus();showNotice('Enter a valid price (zero is allowed).');return}const item={id:Date.now(),title:title.value.trim(),price:Number(price.value),category:document.getElementById('ad-category').value,location:loc.value.trim(),description:desc.value.trim(),contact:document.getElementById('ad-contact').value.trim(),email:email.value.trim(),createdAt:new Date().toISOString()};try{const saved=JSON.parse(localStorage.getItem('markethub-listings')||'[]');saved.unshift(item);localStorage.setItem('markethub-listings',JSON.stringify(saved));showNotice('Listing saved in this browser. A live marketplace needs a connected backend to publish it for other users.');form.reset()}catch(err){showNotice('Could not save this listing in browser storage. Check your browser settings.')}};
+ const photoInput=document.getElementById('ad-photos');if(photoInput)photoInput.addEventListener('change',()=>{const files=[...photoInput.files];const label=document.getElementById('photo-count');if(files.length>8){photoInput.value='';if(label)label.textContent='Please choose no more than 8 photos.';return}if(files.some(f=>f.size>10*1024*1024)){photoInput.value='';if(label)label.textContent='Each photo must be 10MB or smaller.';return}if(label)label.textContent=files.length?files.length+' photo(s) selected':'No photos selected'});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');if(href==='#post-ad')a.setAttribute('href','#post-ad-view');if(href==='#cat-electronics'||href==='#category-page')a.setAttribute('href','#electronics-view')});
+ renderView();
+})();
+</script></div></body></html>

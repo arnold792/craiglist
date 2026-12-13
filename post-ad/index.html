@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post an Ad — MarketHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#F97316',
+        'on-accent': '#172554',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#D97706',
+        'on-warning': '#111C2D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.64px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.42px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.22px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-50 bg-surface-card border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          </span>
+          <span class="font-headline text-title-lg text-primary tracking-tight" data-design-text-token="title-lg">MarketHub</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Home</a>
+          <a href="#categories" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Browse Categories</a>
+          <a href="#jobs" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Jobs</a>
+          <a href="#housing" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Housing</a>
+          <a href="#services" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Services</a>
+          <a href="#community" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change py-5" data-design-text-token="label-lg">Community</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Search marketplace" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+          <a href="#sign-in" class="hidden sm:inline-flex items-center px-gutter-md py-2 rounded font-label text-label-lg text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+            Sign In
+          </a>
+          <a href="#post-ad" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 sm:py-2.5 rounded bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change hover:bg-accent-container">
+            <span class="hidden sm:inline-block material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Post an Ad</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden bg-surface-card border-t border-outline px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Home</a>
+          <a href="#categories" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Browse Categories</a>
+          <a href="#jobs" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Jobs</a>
+          <a href="#housing" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Housing</a>
+          <a href="#services" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Services</a>
+          <a href="#community" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-lg" data-design-text-token="label-lg">Community</a>
+          <a href="#sign-in" class="px-gutter-md py-2.5 rounded text-secondary font-label text-label-lg border-t border-outline mt-gutter-xs pt-gutter-sm" data-design-text-token="label-lg">Sign In</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+
+      <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Post an Advertisement</h1>
+        <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+          Complete the sections below to reach verified local buyers in your community.
+        </p>
+      </div>
+
+      <form onsubmit="handlePublish(event)" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- Section 1: Basic Information -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1. Listing Details</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Write a clear title and choose the right category so buyers find your ad.</p>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Listing Title <span class="text-error">*</span></span>
+            <input id="ad-title" type="text" value="Mid-Century Solid Oak Coffee Table" placeholder="e.g., 2021 MacBook Pro 14-inch M1" aria-describedby="title-hint" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+            <span id="title-hint" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Include brand, model, or key dimensions (max 80 characters).</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Category <span class="text-error">*</span></span>
+              <select class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+                <option>Furniture</option>
+                <option>For Sale</option>
+                <option>Electronics</option>
+                <option>Housing &amp; Rentals</option>
+                <option>Vehicles</option>
+                <option>Jobs</option>
+                <option>Services</option>
+                <option>Community</option>
+                <option>Fashion</option>
+                <option>Pets</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Price ($) <span class="text-error">*</span></span>
+              <input id="ad-price" type="number" placeholder="e.g., 240" aria-invalid="true" aria-describedby="price-error" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border-2 border-error text-on-surface font-body text-body-md focus:border-error focus:ring-2 focus:ring-error/20 focus:outline-none">
+              <span id="price-error" role="alert" class="inline-flex items-center gap-1 font-body text-body-md text-error" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                <span>Please enter a valid price or 0 for free items.</span>
+              </span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Location <span class="text-error">*</span></span>
+            <input type="text" value="South Congress, Austin, TX" placeholder="Neighborhood, City, State" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+          </label>
+        </section>
+
+        <!-- Section 2: Description & Photos -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Description &amp; Photos</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Listings with clear photos sell up to 3x faster.</p>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Description <span class="text-error">*</span></span>
+            <textarea rows="4" placeholder="Describe the item&#39;s condition, age, dimensions, and pickup details..." class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">Solid oak mid-century coffee table in excellent condition. Minor natural grain variations, no deep scratches. Smoke-free home. Pickup near South Congress.</textarea>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Upload Photos (Up to 8)</span>
+            <div class="border-2 border-dashed border-outline-strong rounded-md bg-surface p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm hover:border-secondary transition-colors cursor-pointer">
+              <span class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+              </span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Drag and drop photos here, or click to browse</p>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">JPG or PNG up to 10MB each. First photo will be your cover image.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Seller Contact Information -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3. Seller Contact Information</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Choose how interested buyers can reach you.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contact Name</span>
+              <input type="text" value="Maya Lin" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+              <input type="email" value="maya.lin@example.com" class="w-full px-gutter-md py-2.5 rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded border-outline-strong text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Keep my email private and relay messages through MarketHub</span>
+          </label>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-md pt-gutter-sm">
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-surface-card border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-lg">Preview Listing</span>
+          </button>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">Publish Listing</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-primary text-on-primary mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              </span>
+              <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">MarketHub</span>
+            </div>
+            <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">
+              A modern local classifieds marketplace built for clarity, safety, and community connection.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Marketplace</h3>
+            <a href="#about" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">About MarketHub</a>
+            <a href="#help" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">Help Center</a>
+            <a href="#safety" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">Safety Tips</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Legal &amp; Support</h3>
+            <a href="#terms" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">Terms &amp; Conditions</a>
+            <a href="#privacy" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">Privacy Policy</a>
+            <a href="#contact" class="font-body text-body-md text-primary-container hover:text-on-primary" data-design-text-token="body-md">Contact</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Follow Us</h3>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="#social-x" aria-label="MarketHub on X" class="w-10 h-10 rounded-full bg-on-primary/10 hover:bg-secondary flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              </a>
+              <a href="#social-ig" aria-label="MarketHub on Instagram" class="w-10 h-10 rounded-full bg-on-primary/10 hover:bg-secondary flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              </a>
+              <a href="#social-mail" aria-label="Email MarketHub" class="w-10 h-10 rounded-full bg-on-primary/10 hover:bg-secondary flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">© 2026 MarketHub Inc. All rights reserved.</p>
+          <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">University UI/UX Design Assignment</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    function handlePublish(e) {
+      e.preventDefault();
+      const priceInput = document.getElementById('ad-price');
+      const priceErr = document.getElementById('price-error');
+      if (!priceInput.value) {
+        priceInput.focus();
+      } else {
+        priceInput.classList.remove('border-2', 'border-error');
+        priceInput.classList.add('border', 'border-outline');
+        priceErr.setAttribute('hidden', '');
+      }
+    }
+  </script>
+
+
+</body></html>
